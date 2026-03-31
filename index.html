@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💜</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+  * { box-sizing: border-box; margin:0; padding:0; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #1a0533 0%, #2d0a5c 40%, #1a1050 100%);
+    color:white; overflow-x:hidden; min-height:100vh; position:relative;
+  }
+
+  /* Stars */
+  .stars { position:fixed;width:100%;height:100%;top:0;left:0;pointer-events:none;z-index:0;}
+  .star {position:absolute;background:white;border-radius:50%;animation:twinkle var(--d,3s) infinite alternate;}
+  @keyframes twinkle { from{opacity:0.2;transform:scale(1);} to{opacity:1;transform:scale(1.4);} }
+
+  /* Pages */
+  .page { display:none; position:relative; z-index:2; min-height:100vh; padding:40px 20px; align-items:center; justify-content:center; flex-direction:column; text-align:center;}
+  .page.active { display:flex; }
+
+  .hero-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius:50px; padding:8px 20px; font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:20px; }
+  .hero-name { font-family:'Pacifico',cursive; font-size:clamp(40px,10vw,76px); background: linear-gradient(135deg,#d4a8ff,#a78bfa,#c084fc,#f0abfc); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1.2; margin-bottom:12px; }
+  .hero-sub { font-size:15px; color: rgba(255,255,255,0.6); margin-bottom:10px; }
+  .nicknames { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:40px; }
+  .nickname-pill { background: rgba(167,139,250,0.15); border:1px solid rgba(167,139,250,0.4); border-radius:50px; padding:6px 16px; font-size:13px; color:#d4a8ff; }
+
+  .big-cake { font-size:76px; margin-bottom:28px; animation: bounce 2s infinite; filter: drop-shadow(0 0 20px rgba(192,132,252,0.5)); }
+  @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+  .btn { background: linear-gradient(135deg,#7c3aed,#a855f7,#c084fc); border:none; border-radius:50px; padding:14px 36px; font-family:'Quicksand',sans-serif; font-size:15px; font-weight:700; color:white; cursor:pointer; transition:all 0.3s ease; box-shadow:0 0 30px rgba(167,139,250,0.35);}
+  .btn:hover { transform:scale(1.05) translateY(-2px); box-shadow:0 0 40px rgba(167,139,250,0.55); }
+
+  .btn-ghost { background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.25); border-radius:50px; padding:10px 24px; font-size:14px; font-weight:600; color:white; cursor:pointer; margin-top:14px; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+
+  .card { background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:32px; width:100%; max-width:520px; margin-bottom:24px; }
+  .card-icon { font-size:40px; margin-bottom:16px; display:block; }
+  .card-title { font-family:'Pacifico',cursive; font-size:24px; color:#d4a8ff; margin-bottom:14px; }
+  .card-body { font-size:15px; line-height:1.9; color: rgba(255,255,255,0.8); }
+
+  .reasons-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:520px; width:100%; margin-bottom:24px; }
+  .reason-card { background: rgba(255,255,255,0.06); border:1px solid rgba(167,139,250,0.2); border-radius:18px; padding:20px 16px; cursor:pointer; }
+  .reason-card.revealed { background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(168,85,247,0.15)); border-color: rgba(192,132,252,0.45); }
+  .reason-emoji { font-size:30px; margin-bottom:8px; display:block; }
+  .reason-hint { font-size:11px; color: rgba(255,255,255,0.35); margin-bottom:6px; }
+  .reason-text { font-size:13px; color: rgba(255,255,255,0.82); line-height:1.6; display:none; }
+
+  .memory-item { display:flex; gap:16px; margin-bottom:22px; align-items:flex-start; max-width:520px; margin-left:auto; margin-right:auto;}
+  .memory-dot { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#7c3aed,#c084fc); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+  .memory-content { flex:1; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 16px; }
+  .memory-label { font-size:11px; color:#a78bfa; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; font-weight:600; }
+  .memory-text { font-size:14px; color: rgba(255,255,255,0.78); line-height:1.65; }
+
+  .wish-box { background: linear-gradient(135deg, rgba(124,58,237,0.18), rgba(192,132,252,0.08)); border:1px solid rgba(192,132,252,0.3); border-radius:28px; padding:40px 32px; max-width:520px; width:100%; text-align:center; }
+  .wish-title { font-family:'Pacifico',cursive; font-size:30px; background: linear-gradient(135deg,#f0abfc,#d4a8ff,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:20px; }
+  .wish-text { font-size:15px; line-height:1.95; color: rgba(255,255,255,0.82); margin-bottom:20px; }
+  .signature { font-family:'Pacifico',cursive; font-size:22px; color:#c084fc; margin-top:16px; }
+
+  /* Confetti */
+  .confetti-piece { position:fixed; width:10px; height:10px; border-radius:2px; pointer-events:none; z-index:999; }
+
+  /* Balloons */
+  .balloon { position:fixed; font-size:30px; animation:floatUp linear infinite; pointer-events:none; z-index:998; }
+  @keyframes floatUp { 0% { transform: translateY(110vh) rotate(-5deg); opacity:0.8; } 50% { transform: translateY(50vh) rotate(5deg); opacity:0.8; } 100% { transform: translateY(-10vh) rotate(-5deg); opacity:0; } }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="C:\Users\Rain Cliearth\Downloads\[TJ노래방] Star - 콜드(COLDCANDY) _ TJ Karaoke [v3zc8v1lcpU].mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 0: Hero -->
+<div class="page active" id="page-0">
+  <div class="hero-badge">made just for you</div>
+  <div class="big-cake">🎂</div>
+  <div class="hero-name">Happy Birthday,<br>Angela!</div>
+  <div class="hero-sub">aka</div>
+  <div class="nicknames">
+    <span class="nickname-pill">Anges</span>
+    <span class="nickname-pill">Everleigh</span>
+    <span class="nickname-pill">Angela</span>
+  </div>
+  <button class="btn" onclick="goTo(1)">Open your gift 🎁</button>
+  <button class="btn-ghost" onclick="playBG()">Start Music 🎵</button>
+</div>
+
+<!-- Page 1: Message -->
+<div class="page" id="page-1">
+  <div class="card">
+    <span class="card-icon">💌</span>
+    <div class="card-title">Hey, Anges.</div>
+    <div class="card-body">
+      I made this just for you… a little special birthday surprise 💜
+    </div>
+  </div>
+  <button class="btn" onclick="goTo(2)">Next</button>
+</div>
+
+<!-- Page 2: Reasons -->
+<div class="page" id="page-2">
+  <div class="reasons-grid">
+    <div class="reason-card" onclick="revealReason(this)"><span class="reason-emoji">😂</span><div class="reason-text">You’re genuinely funny.</div></div>
+    <div class="reason-card" onclick="revealReason(this)"><span class="reason-emoji">💜</span><div class="reason-text">You actually care about people.</div></div>
+    <div class="reason-card" onclick="revealReason(this)"><span class="reason-emoji">✨</span><div class="reason-text">You’re unique and special.</div></div>
+    <div class="reason-card" onclick="revealReason(this)"><span class="reason-emoji">🌙</span><div class="reason-text">Talking to you never feels awkward.</div></div>
+    <div class="reason-card" onclick="revealReason(this)"><span class="reason-emoji">💪</span><div class="reason-text">You handle things like a champ.</div></div>
+    <div class="reason-card" onclick="revealReason(this)"><span class="reason-emoji">🎯</span><div class="reason-text">You’re memorable in a good way.</div></div>
+  </div>
+  <button class="btn" onclick="goTo(3)">Next</button>
+</div>
+
+<!-- Page 3: Final -->
+<div class="page" id="page-3">
+  <div class="wish-box">
+    <div class="wish-title">Happy Birthday! 🎉</div>
+    <div class="wish-text">I hope your day is filled with smiles 💜 and surprises ✨</div>
+    <button class="btn" onclick="celebrateAndPlay(); balloons();">Celebrate 🎉</button>
+  </div>
+</div>
+
+<script>
+function goTo(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page-'+n).classList.add('active');}
+function playBG(){document.getElementById('bgMusic').play();}
+
+function revealReason(card){
+  card.classList.add('revealed');
+  card.querySelector('.reason-text').style.display='block';
+}
+
+// Confetti
+function confetti(){
+    const colors=['#FF4C4C','#FFD93D','#6BCB77','#4D96FF','#FF6B6B','#C084FC','#D9A8FF'];
+    const num=100;
+    for(let i=0;i<num;i++){
+        let c=document.createElement('div'); c.className='confetti-piece'; document.body.appendChild(c);
+        let size=Math.random()*12+8; c.style.width=size+'px'; c.style.height=size+'px';
+        c.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+        c.style.left=Math.random()*window.innerWidth+'px'; c.style.top='-20px';
+        let speed=Math.random()*3+2;
+        let fall=setInterval(()=>{
+            let top=parseFloat(c.style.top);
+            if(top>window.innerHeight){c.remove(); clearInterval(fall);} else { c.style.top=top+speed+'px'; c.style.transform=`rotate(${Math.random()*360}deg)`;}
+        },16);
+    }
+}
+
+// Balloons
+function balloons(){
+    const colors=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#C084FC','#D9A8FF'];
+    for(let i=0;i<30;i++){
+        let b=document.createElement('div'); b.className='balloon'; b.innerHTML='🎈';
+        b.style.left=Math.random()*100+'vw';
+        b.style.fontSize=(20+Math.random()*20)+'px';
+        b.style.color=colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),10000);
+    }
+}
+
+// Celebrate
+function celebrateAndPlay(){ confetti(); document.getElementById('bgMusic').play(); }
+
+</script>
+</body>
+</html>
